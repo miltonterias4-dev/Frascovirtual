@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi niña 🏺</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            margin: 0; 
+            padding: 20px; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: center; 
+            min-height: 100vh;
+            color: white;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* CORREGIDO: Ahora coincide con tu archivo calabaza.jpg */
+            background-image: url('calabaza.jpg'); 
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            filter: brightness(0.6); 
+            z-index: -1;
+        }
+
+        .header-text {
+            text-shadow: 3px 3px 10px rgba(0,0,0,0.8);
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        h1 { font-size: 2.2rem; margin: 0; font-weight: bold; }
+        h2 { font-size: 1.4rem; font-weight: normal; margin: 5px 0 0 0; opacity: 0.9; }
+
+        .jar-container { 
+            background: rgba(255, 255, 255, 0.1); 
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            padding: 30px; 
+            border-radius: 25px; 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4); 
+            border: 1px solid rgba(255,255,255,0.2); 
+            max-width: 400px; 
+            width: 95%; 
+        }
+
+        .subtitle { color: white; font-size: 1rem; margin-bottom: 20px; font-weight: bold; text-shadow: 1px 1px 5px rgba(0,0,0,0.5); }
+
+        .buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        
+        button { 
+            border: none; 
+            padding: 15px 10px; 
+            border-radius: 12px; 
+            color: white; 
+            font-weight: bold; 
+            cursor: pointer; 
+            transition: transform 0.2s, background 0.3s; 
+            font-size: 0.85rem;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+
+        button:hover { transform: translateY(-3px); filter: brightness(1.1); }
+        button:active { transform: scale(0.95); }
+
+        .ansiosa { background-color: #ffca28; color: #5d4037; }
+        .triste { background-color: #4fc3f7; }
+        .feliz { background-color: #66bb6a; }
+        .distancia { background-color: #f06292; }
+        .recordar { background-color: #ba68c8; }
+        .especial { background-color: #ff8a65; }
+
+        #mensaje-display { 
+            margin-top: 25px; 
+            padding: 20px; 
+            border-radius: 15px; 
+            background: rgba(255, 255, 255, 0.95); 
+            border: 2px dashed #d81b60; 
+            display: none; 
+            color: #333; 
+            line-height: 1.5; 
+            animation: fadeIn 0.5s; 
+            font-weight: 600; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+<div class="header-text">
+    <h1>What's the matter pumpkin?</h1>
+    <h2>(¿Qué te pasa calabaza?)</h2>
+</div>
+
+<div class="jar-container">
+    <div class="subtitle">Dime Ani, ¿cómo te sientes hoy?</div>
+    
+    <div class="buttons">
+        <button class="ansiosa" onclick="sacarNota('ansiosa')">Ansiosa</button>
+        <button class="triste" onclick="sacarNota('triste')">Triste</button>
+        <button class="feliz" onclick="sacarNota('feliz')">Feliz</button>
+        <button class="distancia" onclick="sacarNota('distancia')">Extrañándome</button>
+        <button class="recordar" onclick="sacarNota('recordar')">Recordando...</button>
+        <button class="especial" onclick="sacarNota('especial')">Vitamina</button>
+    </div>
+
+    <div id="mensaje-display"></div>
+</div>
+
+<script>
+    const notas = {
+        ansiosa: [
+            "Para un momento... ¿Ya respiraste profundo hoy? Inhala... exhala. Todo pasará.",
+            "Tu mente está corriendo muy rápido. Déjame ser tu lugar seguro para descansar hoy.",
+            "No tienes que resolver todo hoy. Con que hoy seas feliz, es suficiente para mí.",
+            "Eres capaz de manejar cualquier cosa que la vida te ponga enfrente. Confío en ti.",
+            "No te olvides de tomar agua, hidrata esa cabecita. 💧",
+            "Cierra los ojos un momento... imagina que te doy la mano. No te sueltes, aquí estoy.",
+            "Este sentimiento es una ola, Ani. Déjala pasar, no te ahogará.",
+            "Si el mundo va rápido, nosotros vamos lento. Calma, mi amor. Sin prisa.",
+            "Cierra los ojos, mi niña. Dibuja un cuadrado en tu mente: inhala profundo por 4 seg, mantén el aire 4 seg, exhala lento por 4 seg y descansa otros 4 seg. Tu fisio/novio está aquí contigo.",
+            "Ningún pensamiento negativo es más fuerte que mi amor por ti, preciosa.",
+            "No estás sola en este caos, mi reina, yo sostengo tu mano desde aquí.",
+            "Tu ansiedad no es quien tú eres Ani, es solo un visitante molesto.",
+            "Cierra los ojos. Imagina mi voz diciéndote que todo estará bien, mi amor.",
+            "Eres suficiente, haces suficiente, eres perfecta tal cual, mi niña.",
+            "Respira profundo, preciosa. Todo va a estar bien. No te olvides de tomar agua. 💧",
+            "No tienes que cargar con el mundo hoy, Cariño. Solo respira.",
+            "Tu paz es mi paz. Vamos a calmar esa mente juntos, mi niña.",
+            "Eres un cielo despejado, esto es solo una nube pasando, preciosa.",
+            "Si te sientes perdida, cierra los ojos y búscame en tu corazón, ahí estoy siempre.",
+            "Un paso a la vez, mi reina. Lo estás haciendo excelente.",
+            "No permitirás que el miedo al futuro te robe tu brillo de hoy, mi amor.",
+            "Todo tiene solución, y si no, aquí estoy para buscarla contigo, preciosa.",
+            "Inhala amor, exhala dudas. Tu fisio/novio te cuida, preciosota 🥰.",
+            "Tu mente te miente a veces, pero mi amor por ti es la verdad más pura, mi niña.",
+            "Eres valiente, eres capaz y no estás sola, mi reina.",
+            "Regálate 5 minutos de silencio y siente mi abrazo a la distancia, mi amor."
+        ],
+        triste: [
+            "Sé fuerte, estoy contigo ❤️‍🩹",
+            "Quisiera estar ahí para abrazarte fuerte. Recuerda: Te amo cada día más. ❤️",
+            "Está bien estar cansada o triste. Tómate tu tiempo, yo te espero aquí con todo mi amor.",
+            "Sonríe, aunque sea un poquito, por mí. Tu sonrisa es mi parte favorita del día.",
+            "Tómate el tiempo de estar triste, no hay prisa por sonreír. Respira, mi niña.",
+            "Mi chat siempre está abierto para tus días grises, mi reina.",
+            "Si hoy solo pudiste levantarte de la cama, ya estoy orgulloso de ti, Ani.",
+            "Te quiero en tus días brillantes y más aún en tus días oscuros, preciosa.",
+            "Eres el regalo más grande y la coincidencia más bonita que la vida me ha dado, mi amor.",
+            "Escribe lo que sientes y luego bórralo. Suéltalo, mi niña.",
+            "Hoy te envío un abrazo extra largo, mi reina. Siente mi cariño.",
+            "Incluso cuando no te sientes hermosa, para mí eres arte, preciosa.",
+            "No tienes que ser fuerte conmigo, puedes ser tú, Ani.",
+            "Tus lágrimas no son debilidad, Ani, son la lluvia que limpia tu alma.",
+            "Quisiera ser el pañuelo que seque cada una de tus penas, preciosa.",
+            "Incluso en la oscuridad, eres la estrella más bonita de mi cielo, mi niña.",
+            "No importa cuánto dure la tormenta, estaré esperándote con un té caliente y un abrazo, mi amor.",
+            "Eres mucho más fuerte de lo que te das crédito, mi reina.",
+            "Daría lo que fuera por estar ahí y simplemente quedarme en silencio a tu lado, Ani.",
+            "Mañana será un mejor día, te lo prometo, preciosa.",
+            "Tómate el descanso que necesites, yo no me voy a ningún lado, mi amor.",
+            "Tu tristeza también es bienvenida en mi corazón, mi niña."
+        ],
+        feliz: [
+            "¡Esa alegría te queda hermosa! Cuéntame qué pasó, quiero sonreír contigo. ✨",
+            "Tu felicidad es mi prioridad número uno. ¡Disfruta tu momento, amor!",
+            "Brillas tanto que iluminas hasta mi día desde aquí.",
+            "Anota este momento en tu mente: te mereces todas las cosas buenas que te están pasando.",
+            "¡Esa es la actitud! Brilla como siempre, cariño.",
+            "Guarda este sentimiento en un frasquito mental para los días grises, mi reina.",
+            "Tu risa es mi sonido favorito, Ani, aunque sea por nota de voz.",
+            "¡Te mereces todo el brillo del mundo hoy! Tú eres el brillo más bonito, preciosa. ✨",
+            "Verte bien es lo que más me da paz en el día, mi amor.",
+            "Eres la definición de luz mi niña, nunca dejes de brillar.",
+            "¡Qué ganas de estar ahí para celebrar esto contigo, Ani!",
+            "Me hace feliz saber que estás teniendo un buen día, mi reina.",
+            "Eres increíble, ¿ya te lo dije hoy, preciosa?",
+            "Disfruta el ahora, te lo has ganado definitivamente, mi amor.",
+            "Tu felicidad es contagiosa, mi niña, hasta aquí me llegó.",
+            "Esa sonrisa tuya es la que me motiva a seguir adelante todos los días, Ani.",
+            "¡Eres pura magia, preciosa! Nunca dejes de brillar.",
+            "Amo cuando me cuentas tus logros y lo bonito que te pasa con esa emoción en la voz, mi reina.",
+            "Haces que mi mundo sea un lugar mil veces mejor, mi amor.",
+            "Siéntete orgullosa de ti, porque yo ya lo estoy y mucho, mi niña.",
+            "Tu felicidad es el combustible de mi corazón, Cariño.",
+            "Hoy brillas más que nunca, y mira que eso es difícil, preciosa.",
+            "¡Celebremos esto! Aunque sea por llamada, el sentimiento es real, mi amor.",
+            "Eres mi mayor bendición, mi reina.",
+            "Gracias por regalarme tantos momentos felices incluso de lejos, mi niña."
+        ],
+        distancia: [
+            "Un día menos para el primer abrazo. La cuenta regresiva sigue, no te rindas.",
+            "Si cierras los ojos muy fuerte y piensas en mí, tal vez sientas el beso que te acabo de enviar.",
+            "La distancia solo nos está entrenando para cuando por fin no tengamos que soltarnos nunca.",
+            "Estamos bajo el mismo cielo. No estamos tan lejos. 🌙",
+            "Te pienso siempre, en cada canción, en cada té... 🍵",
+            "Cada kilómetro que nos separa es una razón más para amarte fuerte, mi reina.",
+            "Estamos a una pantalla de distancia, Ani, pero a un latido de cerca.",
+            "La espera es larga, pero el premio eres tú, preciosa, así que vale la pena.",
+            "Cuento los días para que mis 'buenos días' sean al oído, mi amor.",
+            "Mi lugar favorito en el mundo es donde estés tú, mi niña.",
+            "La distancia solo separa cuerpos, no almas, mi reina.",
+            "Hoy soñé contigo, Ani, y no quería despertar.",
+            "Eres lo primero que pienso al despertar y lo último al dormir, preciosa.",
+            "Pronto cambiaremos los 'te extraño' por 'no te sueltes', mi amor.",
+            "Estamos construyendo un futuro donde los kilómetros ya no existan, mi amor.",
+            "Mi corazón no entiende de mapas, solo sabe que te pertenece, preciosa.",
+            "La distancia es solo una prueba para ver qué tan lejos puede llegar nuestro amor, mi niña.",
+            "A veces miro al cielo y aunque no siempre veamos lo mismo, sé que estamos bajo el mismo manto, mi amor.",
+            "Te extraño en cada rincón de mi habitación, pero te llevo en cada latido, mi reina.",
+            "Falta un día menos para que mi pantalla no sea lo único que toque de ti, Ani.",
+            "Nuestra historia es a prueba de todo, incluso de la geografía, preciosa.",
+            "Eres mi primer pensamiento al abrir los ojos, sin falta, mi niña.",
+            "Prefiero una distancia contigo que una cercanía con cualquier otra persona, mi amor."
+        ],
+        recordar: [
+            "¿Recuerdas tu regalito para mi cumple, Ani? Me encantó hacer esa sopa de letras y leer todo lo que ocultaba 🥰",
+            "¿Recuerdas que la gente ya pensaba que éramos novios, mi reina? Pues se les hizo realidad... y te amo ❤️",
+            "Aún recuerdo la vez que me pediste ser tu novio, preciosa, ¡te lo hice repetir 3 veces! 🤣🫣",
+            "Aún me río pensando en cuando hablamos y te hago cambiar de humor solo para querer comerte a besos, mi amor 🫣",
+            "Recuerdo la sensación de mi corazón saltando cuando te dije que sí por tercera vez, mi niña. ❤️",
+            "Recuerdo cuando me enviaste esa foto 'en fachas', casi me desmayo de lo hermosa que eres, mi reina.",
+            "Recuerdo esas veces en las que nos quedamos en silencio absoluto y aun así me sentía el hombre más feliz del mundo.",
+            "Recuerdo la primera canción que me dedicaste, la escucho y te siento aquí, preciosa.",
+            "Aún sonrío recordando aquel primer apodo tierno que nos pusimos al principio de todo.",
+            "Recuerdo cuando me dijiste que mi voz te daba paz... desde ese momento trato de hablarte con todo el amor del mundo, preciosa.",
+            "Esas veces que dijimos lo mismo al mismo tiempo, ¡estamos conectados, Ani!",
+            "Recuerdo el momento exacto en que ambos supimos que queríamos que esto fuera en serio.",
+            "Aquella videollamada en la que no se necesitó oírte ni verte mucho para sentirte cerquita, estaba muy nervioso, disculpa por hacerte llorar esa vez.",
+            "Recuerdo ciertos detalles que me has contado de tu vida, guardo todo como un tesoro, mi niña."
+        ],
+        especial: [
+            "¿Ya te estiraste, Ani? Hazlo ahora, tu espalda te lo agradecerá y tu fisio/novio también, te amo.",
+            "Eres la notificación que más me emociona recibir, mi reina.",
+            "Si te sientes bajita de ánimos, recuerda que eres el centro de mi universo, preciosa.",
+            "Tu novio está aquí, siempre para ti, mi amor, sin importar la hora.",
+            "Pausa comercial: Ve a tomar agua. Es una orden con amor 👀🔪, mi niña.",
+            "Eres la mujer de mis sueños, Ani, y ahora eres mi realidad.",
+            "Gracias por ser mi paz en medio de tanta gente, mi reina.",
+            "Eres hermosa por fuera, preciosa, pero por dentro eres de otro planeta.",
+            "Hoy es un buen día para decirte que te amo más que ayer... ¿Me amas menos que mañana? ❤️",
+            "Eres mi equipo, mi compañera y mi mejor decisión, mi niña.",
+            "Sonríe Ani, tal vez te esté preparando una sorpresa para uno de estos días 👀",
+            "Eres mi dosis diaria de alegría, Ani.",
+            "Si te sientes cansada, apóyate en mí. Soy tu soporte siempre, mi reina.",
+            "Preciosa, eres la mujer más inteligente y capaz que conozco.",
+            "No olvides que tienes a un novio que te admira profundamente, mi amor.",
+            "Tu risa es la mejor medicina, pero el té también ayuda, mi niña.",
+            "Eres mi hogar, sin importar dónde estemos, Ani."
+        ]
+    };
+
+    function sacarNota(emocion) {
+        const frases = notas[emocion];
+        const fraseAleatoria = frases[Math.floor(Math.random() * frases.length)];
+        const display = document.getElementById('mensaje-display');
+        
+        display.style.display = 'block';
+        display.innerHTML = `<span>${fraseAleatoria}</span>`;
+    }
+</script>
+
+</body>
+</html>
